@@ -1,0 +1,201 @@
+DOSSIER CLIENT - VELOCITY LAUSANNE SA
+Fiches F01 à F06. Dans votre rapport, citez vos sources par leur numéro (F02, F04...).
+
+
+============================================================================
+
+FICHE F01 - ENTRETIEN AVEC LA DIRECTION
+Personne interrogée : Mme Corinne Favre, directrice de VeloCity Lausanne SA
+Entretien mené par : l'équipe projet (notes prises en séance)
+
+------------------------------------------------------------------------
+Qui sommes-nous ?
+------------------------------------------------------------------------
+VeloCity Lausanne SA exploite depuis 2023 un réseau de vélos et de trottinettes en libre-service dans
+l'agglomération lausannoise. On prend un engin dans une station, on le rend dans n'importe quelle autre
+station où il reste une place. Aujourd'hui nous avons 8 stations : Flon, Gare CFF, Riponne, Chauderon,
+Vennes, Ouchy-Port, EPFL Rolex Center et CHUV. Notre flotte compte environ 28 engins de trois sortes : le
+vélo mécanique, le vélo à assistance électrique (VAE) et la trottinette électrique.
+
+------------------------------------------------------------------------
+Pourquoi un nouveau système d'information ?
+------------------------------------------------------------------------
+Jusqu'ici, tout vit dans des fichiers Excel et des feuilles papier que s'envoient l'exploitation, l'atelier
+et le support client. Chacun a sa version, personne n'a la même. Je veux moderniser tout cela : UNE base de
+données centrale et fiable, alimentée par un outil de saisie simple, qui remplace ces fichiers.
+Vous trouverez dans le dossier les derniers exports que nous avons sous la main. Je vous préviens : ils ne
+sont pas très propres. Ils ont été remplis à la main par plusieurs personnes.
+
+Ce que je veux pouvoir faire avec ce système :
+ - savoir à tout moment quels engins sont disponibles, dans quelle station, et avec quelle batterie ;
+ - suivre les trajets et ce que chaque usager nous doit ou nous a payé ;
+ - suivre la maintenance : qui a réparé quoi, quand, et combien ça a coûté ;
+ - répondre à mes questions de pilotage (voir la fiche F06).
+
+------------------------------------------------------------------------
+Ce qui est dans le périmètre... et ce qui n'y est pas
+------------------------------------------------------------------------
+Dans le périmètre : stations, bornes, flotte, usagers et leur formule d'abonnement, trajets, techniciens et
+interventions de maintenance.
+Hors périmètre : le paiement par carte (les usagers rechargent un solde prépayé, un autre système s'en
+occupe), le suivi GPS en temps réel, l'historique des changements d'abonnement (on ne garde que la formule
+actuelle de chaque usager) et la comptabilité générale.
+
+------------------------------------------------------------------------
+Quelques principes qui comptent pour moi
+------------------------------------------------------------------------
+ - On ne doit JAMAIS pouvoir effacer un usager qui a déjà fait des trajets : la facturation doit rester
+   traçable.
+ - Un engin ne peut pas être à deux endroits à la fois, et une borne ne peut pas contenir deux engins.
+ - La facturation se fait à la minute entamée (voir fiche F05 pour les tarifs).
+
+============================================================================
+
+FICHE F02 - ENTRETIEN AVEC L'EXPLOITATION
+Personne interrogée : M. Bastien Chevalley, responsable de l'exploitation
+Sujet : stations, bornes d'amarrage, flotte
+
+------------------------------------------------------------------------
+Les stations
+------------------------------------------------------------------------
+Chaque station a un code court normalisé que l'on retrouve partout (par exemple LAU-FLON, OUC-PORT), un nom
+affiché à l'usager, une adresse complète (rue, numéro, code postal, localité) et des coordonnées GPS pour
+l'application. L'application affiche aussi sa capacité d'accueil.
+
+------------------------------------------------------------------------
+Les bornes
+------------------------------------------------------------------------
+Une borne appartient à une seule station et porte un numéro DANS sa station : la borne 1 de Flon n'a rien à
+voir avec la borne 1 de la Gare. Une borne est toujours dans l'un de ces trois états :
+   Libre        - aucun engin n'est verrouillé dessus ;
+   Occupée      - un engin y est verrouillé ;
+   Hors service - elle est en panne, elle ne peut ni verrouiller ni déverrouiller.
+Une borne ne peut verrouiller qu'un seul engin à la fois.
+
+------------------------------------------------------------------------
+Les véhicules
+------------------------------------------------------------------------
+Chaque engin physique porte un matricule unique (VEL-001, VAE-104, TR-022...) et est d'un type précis. Les
+tarifs sont ceux de la fiche F05. Côté technique, on note l'autonomie maximale annoncée par le constructeur
+(sans objet pour le vélo mécanique) et la vitesse maximale.
+
+Pour chaque engin on conserve : sa date de mise en service, son kilométrage cumulé et, pour les engins
+électriques seulement, le niveau de batterie en pourcentage (0 à 100).
+
+Un engin est toujours dans l'un de ces cinq états :
+   Disponible      - verrouillé sur une borne, prêt à être loué ;
+   En_charge       - verrouillé sur une borne, batterie en cours de recharge ;
+   En_course       - actuellement emprunté par un usager ;
+   En_panne        - signalé défectueux ;
+   En_maintenance  - pris en charge à l'atelier.
+
+La règle que je répète à tout le monde : un engin posé en station est TOUJOURS verrouillé sur une borne
+précise de cette station. Dès qu'il part en course, ou qu'il est rapatrié à l'atelier, il n'est plus sur
+aucune borne.
+
+============================================================================
+
+FICHE F03 - ENTRETIEN AVEC L'ATELIER
+Personne interrogée : Mme Sandra Dubuis, responsable de l'atelier technique
+Sujet : techniciens et interventions de maintenance
+
+L'atelier emploie cinq techniciens. Pour chacun on connaît le nom, le prénom, un numéro de téléphone
+mobile et une spécialité. Les spécialités possibles sont : Batteries, Mecanique, Electronique,
+Polyvalent. Un technicien a une seule spécialité.
+
+Chaque fois qu'on touche à un engin, on ouvre un ticket de maintenance. Un ticket concerne un seul engin et
+est confié à un seul technicien. On y note :
+   - la date et l'heure de début de l'intervention ;
+   - la date et l'heure de fin (vide tant que l'intervention n'est pas terminée) ;
+   - le motif, parmi : Recharge_Batterie, Crevaison, Freinage, Revision_Periodique, Remplacement_Piece ;
+   - le coût des pièces utilisées, en francs (0 si aucune pièce) ;
+   - un compte-rendu en quelques lignes.
+
+Un même engin peut évidemment avoir plusieurs tickets au fil du temps, et un technicien en traite
+beaucoup. Un engin en panne signalé par un client n'a pas forcément déjà un ticket : on l'ouvre quand le
+technicien le prend en charge. En revanche, tant qu'un engin est à l'état En_maintenance, il doit exister
+un ticket encore ouvert pour lui.
+
+============================================================================
+
+FICHE F04 - COURRIEL DU SUPPORT CLIENT
+De : Thomas Müller, support client <support@velocity-lausanne.example>
+À : l'équipe projet
+Objet : Ce qu'il faut savoir sur les usagers et les trajets
+
+Bonjour,
+
+Voici ce que je gère au quotidien.
+
+LES USAGERS
+Pour louer, il faut un profil. On enregistre le nom, le prénom, l'adresse e-mail (elle sert d'identifiant
+de connexion, donc elle est unique : pas deux comptes avec la même adresse), le numéro de mobile suisse
+(+41 7x ... ou 07x ...), la date d'inscription, le solde prépayé et le statut du compte (Actif ou
+Suspendu). Un compte suspendu ne peut plus louer.
+Le solde peut devenir légèrement négatif parce que la course est débitée à l'arrivée, mais jamais en dessous
+de -20.00 CHF. Chaque usager a UNE formule d'abonnement à la fois (voir fiche F05).
+
+LES TRAJETS
+Chaque location crée un trajet : qui, quel engin, borne de départ, date et heure de déverrouillage. À la
+restitution, on enregistre la borne d'arrivée, la date et l'heure de fin, la distance estimée en km et le
+montant facturé, qui est débité du solde. L'heure de fin ne peut évidemment pas précéder l'heure de départ.
+Un trajet a un statut :
+   En_cours - l'engin est dehors ; pas encore de fin, ni borne d'arrivée, ni distance, ni montant ;
+   Termine  - course clôturée et facturée ;
+   Annule   - engin reposé en moins de 2 minutes (souci mécanique), aucune facturation ;
+   Litige   - course contestée par l'usager.
+Un usager n'a jamais deux trajets En_cours en même temps. On ne doit pas pouvoir supprimer un usager qui a
+des trajets.
+
+Merci de ne pas me demander comment on a fait nos exports : personne ne s'en souvient.
+
+============================================================================
+
+FICHE F05 - TARIFS ET FORMULES D'ABONNEMENT (extrait du dépliant client)
+
+VELOCITY LAUSANNE - TARIFS 2026
+Toute minute entamée est due.
+
+                          Déblocage     Prix par minute     Autonomie     Vitesse max
+Vélo mécanique              1.00 CHF         0.15 CHF            -           25 km/h
+Vélo électrique (VAE)       1.50 CHF         0.30 CHF          60 km         25 km/h
+Trottinette électrique      1.00 CHF         0.35 CHF          35 km         20 km/h
+
+NOS FORMULES
+ - PASS STANDARD (gratuit, sans engagement)
+   Vous payez le tarif plein à chaque trajet.
+ - LAUSANNE RIDER (25.00 CHF par mois)
+   Les 30 premières minutes de chaque trajet en vélo mécanique sont offertes. Sur les engins électriques
+   (VAE et trottinettes), vous bénéficiez de -50 % sur le prix à la minute. Le déblocage reste dû.
+ - CAMPUS STUDENT (15.00 CHF par mois, sur présentation de la carte d'étudiant)
+   Les frais de déblocage sont offerts sur tous les engins. Le prix à la minute reste le tarif plein.
+
+TRAJET ANNULE : si vous reposez l'engin en moins de 2 minutes parce qu'il est défectueux, le trajet est
+annulé et rien ne vous est facturé.
+
+============================================================================
+
+FICHE F06 - LES QUESTIONS DE LA DIRECTION
+
+Mme Favre veut pouvoir poser les questions suivantes à la base de données. Elles sont formulées comme
+elle les dit, pas comme du SQL : à vous de les traduire. « Aujourd'hui » = le 4 novembre 2026.
+
+ 1. Quels vélos électriques (VAE) sont disponibles à la station Flon avec plus de 35 % de batterie ?
+ 2. Quelles stations n'ont plus aucune borne libre ? Et quelles stations n'ont aucun engin disponible ?
+ 3. Pour chaque type d'engin : combien de courses terminées, quelle durée moyenne (en minutes) et quelle
+    distance moyenne ?
+ 4. Qui sont nos 5 meilleurs usagers en chiffre d'affaires cumulé ? (nom, prénom, e-mail, nombre de courses)
+ 5. Combien chaque station de départ nous a-t-elle rapporté ? Du plus élevé au plus faible.
+ 6. Quels trajets ont duré moins de 3 minutes ? (avec le matricule et la station de départ : ce sont
+    peut-être des engins défectueux)
+ 7. Quels engins électriques ont moins de 20 % de batterie, et où sont-ils (station et borne) ?
+ 8. Pour chaque couple « station de départ -> station d'arrivée », combien de trajets ? (pour organiser le
+    rééquilibrage par camionnette)
+ 9. Quels abonnés d'une formule PAYANTE n'ont fait aucun trajet depuis 30 jours ?
+10. Pour chaque technicien : combien d'interventions et quel coût total de pièces ?
+11. La flotte est-elle cohérente ? (un engin « Disponible » sans borne, un engin « En_course » encore sur
+    une borne, une borne « Libre » alors qu'un engin y est rattaché, etc.)
+12. Quels numéros de mobile ne respectent pas le format suisse (+41 7x ... ou 07x ...) ?
+
+Question bonus (pour les plus rapides)
+13. Pour chaque station, quel est le taux d'occupation des bornes (bornes occupées / bornes en service) ?
