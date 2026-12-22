@@ -34,7 +34,7 @@ CREATE TABLE t_vehicule(
    mise_en_service_vehicule DATE NOT NULL,
    kilometrage_vehicule DECIMAL(15,3) NOT NULL,
    pourcentage_batterie SMALLINT(3),
-   etat_vehicule ENUM('En_charge','En_course','En_panne','En_maintenance') NOT NULL,
+   etat_vehicule ENUM('Disponible','En_charge','En_course','En_panne','En_maintenance') NOT NULL,
    PRIMARY KEY(vehicule_id),
    CONSTRAINT uq_matricule_vehicule UNIQUE(matricule_vehicule)
 );
