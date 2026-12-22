@@ -23,28 +23,27 @@ CREATE TABLE t_usager(
    CONSTRAINT ck_solde_usager CHECK(solde_prepaye_usager >= -20)
 );
 
-CREATE TABLE t_vehicule(
-   vehicule_id INT NOT NULL AUTO_INCREMENT,
-   matricule_vehicule VARCHAR(7) NOT NULL,
-   type_vehicule ENUM('Vélo mécanique', 'Vélo électrique (VAE)', 'Trottinette électrique') NOT NULL,
+CREATE TABLE t_type_vehicule(
+   type_vehicule_id INT NOT NULL AUTO_INCREMENT,
+   genre_vehicule ENUM('Vélo mécanique', 'Vélo électrique (VAE)', 'Trottinette électrique') NOT NULL,
    tarif_vehicule DECIMAL(3,2) NOT NULL,
    deblocage_vehicule DECIMAL(3,2) NOT NULL,
    autonomie_vehicule SMALLINT(2),
    vitesse_vehicule SMALLINT(2) NOT NULL,
-   mise_en_service_vehicule DATE NOT NULL,
-   kilometrage_vehicule DECIMAL(15,3) NOT NULL,
-   pourcentage_batterie SMALLINT(3),
-   etat_vehicule ENUM('Disponible','En_charge','En_course','En_panne','En_maintenance') NOT NULL,
-   PRIMARY KEY(vehicule_id),
-   CONSTRAINT uq_matricule_vehicule UNIQUE(matricule_vehicule)
+   PRIMARY KEY(type_vehicule_id)
 );
+
 
 CREATE TABLE t_station(
    station_id INT NOT NULL AUTO_INCREMENT,
    nom_station VARCHAR(50) NOT NULL,
    code_station VARCHAR(8) NOT NULL,
-   adresse_station VARCHAR(100) NOT NULL,
-   coordonnees_gps VARCHAR(20) NOT NULL,
+   rue_station VARCHAR(200) NOT NULL,
+   numero_rue_station VARCHAR(10) NOT NULL,
+   code_postal_station SMALLINT() NOT NULL,
+   localite_station VARCHAR(50) NOT NULL,
+   latitude DECIMAL(9,6) NOT NULL,
+   longitude DECIMAL(9,6) NOT NULL,
    capacite_station TINYINT(3) NOT NULL,
    PRIMARY KEY(station_id),
    CONSTRAINT uq_code_station UNIQUE(code_station)
@@ -57,6 +56,22 @@ CREATE TABLE t_borne(
    station_fk INT NOT NULL,
    PRIMARY KEY(borne_id),
    CONSTRAINT fk_station_borne FOREIGN KEY (station_fk) REFERENCES t_station(station_id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+CREATE TABLE t_vehicule(
+   vehicule_id INT NOT NULL AUTO_INCREMENT,
+   matricule_vehicule VARCHAR(7) NOT NULL,
+   mise_en_service_vehicule DATE NOT NULL,
+   kilometrage_vehicule DECIMAL(15,3) NOT NULL,
+   pourcentage_batterie SMALLINT(3),
+   etat_vehicule ENUM('Disponible','En_charge','En_course','En_panne','En_maintenance') NOT NULL,
+   type_vehicule_fk INT NOT NULL,
+   borne_fk INT NULL,
+   PRIMARY KEY(vehicule_id),
+   CONSTRAINT uq_matricule_vehicule UNIQUE(matricule_vehicule),
+   CONSTRAINT fk_type_vehicule FOREIGN KEY (type_vehicule_fk) REFERENCES t_type_vehicule(type_vehicule_id) ON DELETE RESTRICT ON UPDATE CASCADE,
+   CONSTRAINT fk_borne_vehicule FOREIGN KEY (borne_fk) REFERENCES t_borne(borne_id) ON DELETE SET NULL ON UPDATE CASCADE
 );
 
 CREATE TABLE t_technicien(
@@ -97,12 +112,12 @@ CREATE TABLE t_trajet(
    distance_trajet DECIMAL(6,2),
    statut_trajet VARCHAR(50) NOT NULL,
    borne_fin_fk INT,
-   borne_départ_fk INT NOT NULL,
+   borne_depart_fk INT NOT NULL,
    vehicule_fk INT NOT NULL,
    PRIMARY KEY(usager_fk, jjmmaaaa_hhmm, trajet_id),
    CONSTRAINT fk_usager_trajet FOREIGN KEY (usager_fk) REFERENCES t_usager(usager_id) ON DELETE RESTRICT ON UPDATE CASCADE,
    CONSTRAINT fk_date_trajet FOREIGN KEY (jjmmaaaa_hhmm) REFERENCES t_date_depart(jjmmaaaa_hhmm) ON DELETE CASCADE ON UPDATE CASCADE,
-   CONSTRAINT fk_borne_depart_trajet FOREIGN KEY (borne_fin_fk) REFERENCES t_borne(borne_id) ON DELETE CASCADE ON UPDATE CASCADE,
-   CONSTRAINT fk_borne_fin_trajet FOREIGN KEY (borne_départ_fk) REFERENCES t_borne(borne_id) ON DELETE CASCADE ON UPDATE CASCADE,
+   CONSTRAINT fk_borne_depart_trajet FOREIGN KEY (borne_depart_fk) REFERENCES t_borne(borne_id) ON DELETE CASCADE ON UPDATE CASCADE,
+   CONSTRAINT fk_borne_fin_trajet FOREIGN KEY (borne_fin_fk) REFERENCES t_borne(borne_id) ON DELETE CASCADE ON UPDATE CASCADE,
    CONSTRAINT fk_vehicule_trajet FOREIGN KEY (vehicule_fk) REFERENCES t_vehicule(vehicule_id) ON DELETE CASCADE ON UPDATE CASCADE 
 );
