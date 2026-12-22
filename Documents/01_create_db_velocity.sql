@@ -1,6 +1,6 @@
 /*
 ETML
-Créé par: AUrélien Giauque
+Créé par: Aurélien Giauque
 Créé le: 10.12.2026
 */
 
