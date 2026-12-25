@@ -71,7 +71,8 @@ CREATE TABLE t_vehicule(
    PRIMARY KEY(vehicule_id),
    CONSTRAINT uq_matricule_vehicule UNIQUE(matricule_vehicule),
    CONSTRAINT fk_type_vehicule FOREIGN KEY (type_vehicule_fk) REFERENCES t_type_vehicule(type_vehicule_id) ON DELETE RESTRICT ON UPDATE CASCADE,
-   CONSTRAINT fk_borne_vehicule FOREIGN KEY (borne_fk) REFERENCES t_borne(borne_id) ON DELETE SET NULL ON UPDATE CASCADE
+   CONSTRAINT fk_borne_vehicule FOREIGN KEY (borne_fk) REFERENCES t_borne(borne_id) ON DELETE SET NULL ON UPDATE CASCADE,
+   CONSTRAINT cq_batterie_vehicule CHECK(pourcentage_batterie BETWEEN 0 AND 100)
 );
 
 CREATE TABLE t_technicien(
@@ -119,5 +120,5 @@ CREATE TABLE t_trajet(
    CONSTRAINT fk_date_trajet FOREIGN KEY (jjmmaaaa_hhmm) REFERENCES t_date_depart(jjmmaaaa_hhmm) ON DELETE CASCADE ON UPDATE CASCADE,
    CONSTRAINT fk_borne_depart_trajet FOREIGN KEY (borne_depart_fk) REFERENCES t_borne(borne_id) ON DELETE CASCADE ON UPDATE CASCADE,
    CONSTRAINT fk_borne_fin_trajet FOREIGN KEY (borne_fin_fk) REFERENCES t_borne(borne_id) ON DELETE CASCADE ON UPDATE CASCADE,
-   CONSTRAINT fk_vehicule_trajet FOREIGN KEY (vehicule_fk) REFERENCES t_vehicule(vehicule_id) ON DELETE CASCADE ON UPDATE CASCADE 
+   CONSTRAINT fk_vehicule_trajet FOREIGN KEY (vehicule_fk) REFERENCES t_vehicule(vehicule_id) ON DELETE CASCADE ON UPDATE CASCADE
 );
