@@ -2,6 +2,7 @@
 ETML
 Créé par: Aurélien Giauque
 Créé le: 10.12.2026
+Version du : 26.12.2026
 */
 
 DROP DATABASE IF EXISTS db_velocity;
